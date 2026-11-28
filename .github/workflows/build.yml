@@ -19,12 +19,12 @@ jobs:
       - name: Build APK
         run: gradle assembleDebug --no-daemon
       - name: Prepare versioned APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/food-order-v75.apk
+        run: cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/food-order-v76.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: food-order-v75-apk
-          path: app/build/outputs/apk/debug/food-order-v75.apk
+          name: food-order-v76-apk
+          path: app/build/outputs/apk/debug/food-order-v76.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: food-order-v75-html
+          name: food-order-v76-html
           path: index.html
