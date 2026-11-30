@@ -1059,18 +1059,6 @@ nav .navbtn.active{filter:brightness(.86) saturate(1.18)!important;box-shadow:0 
 </section>
 <section id="import" class="page">
 <div class="card"><h2>ورود سفارش‌ها از فایل Excel</h2><p class="muted">فایل Excel را انتخاب کنید. ستون‌های مورد استفاده در فایل اصلی: ستون C تاریخ ارسال، ستون I نام شرکت، ستون K نام غذا و ستون M تعداد غذا است. ردیف اول به‌عنوان سرستون در نظر گرفته می‌شود. فایل روی دستگاه شما خوانده می‌شود و به سرور ارسال نمی‌شود.</p>
-<div class="card" id="siteFetchPanel" style="margin:12px 0;padding:14px;border:1px solid var(--line);background:var(--surface)">
-<h3 style="margin:0 0 8px">⬇️ دریافت مستقیم فایل سفارش‌ها از سایت</h3>
-<div class="row">
-<div class="field"><label for="siteBaseUrl">نشانی سایت</label><input id="siteBaseUrl" type="text" dir="ltr" autocomplete="off" placeholder="http://172.21.5.25"></div>
-<div class="field"><label for="siteUser">نام کاربری</label><input id="siteUser" type="text" dir="ltr" autocomplete="username"></div>
-<div class="field"><label for="sitePassword">رمز سایت</label><input id="sitePassword" type="password" dir="ltr" autocomplete="current-password"></div>
-<div class="field"><label for="siteDate">تاریخ ارسال شمسی</label><div style="display:flex;gap:6px"><input id="siteDate" type="text" inputmode="numeric" dir="ltr" autocomplete="off" placeholder="1405/07/27"><button class="secondary a4-calendar-btn" data-calendar-target="siteDate" type="button">🗓 تقویم شمسی</button></div></div>
-</div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button id="siteFetchBtn" type="button">⬇️ دریافت و وارد کردن</button></div>
-<div id="siteFetchStatus" class="muted" style="margin-top:8px" aria-live="polite">رمز ذخیره نمی‌شود و فقط برای همین درخواست استفاده می‌شود.</div>
-<div class="muted" style="margin-top:5px">نشانی پیش‌فرض سامانه داخلی: <bdi dir="ltr">http://172.21.5.25</bdi>. اگر مرورگر به‌دلیل CORS یا HTTPS اجازه دریافت مستقیم ندهد، باید واسط محلی اجرا شود؛ بارگذاری دستی Excel همچنان فعال است.</div>
-</div>
 <div class="row"><div class="field"><label for="excelFile">فایل Excel (.xlsx یا .xls)</label><input id="excelFile" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"><div id="selectedFileStatus" class="notice" style="margin:4px 0 0">هنوز فایلی انتخاب نشده است.</div></div><button class="primary" id="importExcelBtn" type="button">خواندن و وارد کردن</button><button class="danger" id="clearPreviousFileBtn" type="button">🗑 پاک‌کردن سفارش‌ها و لیبل‌های قبلی</button></div>
 <div class="notice">این دکمه فقط سفارش‌های واردشده و فهرست جاری لیبل‌ها را پاک می‌کند؛ شرکت‌ها، غذاهای مدیریت‌شده و قوانین چاپ حفظ می‌شوند. قبل از پاک‌کردن، بایگانی لیبل‌ها به‌صورت فایل JSON دانلود می‌شود و فهرست‌های تاریخی در برنامه باقی می‌مانند. برای دیدن گزارش A4، تاریخ ارسال همان روز را انتخاب کنید.</div>
 <label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="replaceOrders" style="width:auto" checked disabled> سفارش‌های فایل قبلی به‌صورت خودکار با فایل جدید جایگزین می‌شوند؛ قوانین و بایگانی حفظ می‌شوند.</label>
@@ -1724,8 +1712,6 @@ window.editFood=id=>{
  const save=()=>{
   const name=clean(input.value),err=overlay.querySelector('#editFoodNameError');
   if(!name){err.textContent='نام غذا را وارد کنید.';input.focus();return;}
-  const duplicate=state.foods.find(x=>String(x.id)!==String(id)&&normTypeKey(x.name)===normTypeKey(name));
-  if(duplicate){err.textContent=`این نام قبلاً برای غذای «${duplicate.name}» ثبت شده است. برای حفظ شناسه و سابقه هر غذا، نام تکراری پذیرفته نمی‌شود.`;input.focus();input.select();return;}
   const oldName=String(f.name||''),oldKey=normTypeKey(oldName),newKey=normTypeKey(name);
   if(oldName===name){close();return;}
   f.aliases=Array.isArray(f.aliases)?f.aliases:[];
